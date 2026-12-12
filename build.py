@@ -33,7 +33,7 @@ def contact(root):
 def contact_block():
     if site.get('support_email'):
         e = esc(site['support_email'])
-        return f'Email us at <a href="mailto:{e}"><strong>{e}</strong></a>. We usually reply within two business days.'
+        return f'For support or privacy questions, email <a href="mailto:{e}">{e}</a>.'
     return '<em>Our support email address will be published here before the apps are released.</em>'
 
 
