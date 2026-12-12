@@ -1,0 +1,11 @@
+{
+  "_note": "Fill in support_email and operator_name when known. null = not yet provided (never invent them). base_url is the canonical address once DNS points to the host.",
+  "brand": "PassCresta",
+  "base_url": "https://www.passcresta.com",
+  "support_email": null,
+  "operator_name": null,
+  "effective_date": "December 12, 2026",
+  "apple_eula_url": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "apple_refund_url": "https://reportaproblem.apple.com/",
+  "app_store_badge": "img/app-store-badge.svg"
+}
