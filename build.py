@@ -17,6 +17,7 @@ OUT = os.path.join(H, 'dist')
 site = json.load(open(os.path.join(H, 'data', 'site.json'), encoding='utf-8'))
 apps = json.load(open(os.path.join(H, 'data', 'apps.json'), encoding='utf-8'))
 esc = html.escape
+LASTMOD = site.get('lastmod', '2026-12-21')
 
 
 def read(rel):
@@ -37,6 +38,17 @@ def contact_block():
     return '<em>Our support email address will be published here before the apps are released.</em>'
 
 
+def app_links(root):
+    rows = []
+    for a in apps:
+        if a.get('app_store_url'):
+            st = f'<a href="{esc(a["app_store_url"])}" rel="noopener">Download on the App Store</a>'
+        else:
+            st = 'Coming soon'
+        rows.append(f'<li><a href="{root}{a["slug"]}/">{esc(a["name"])}</a>: {st} · <a href="{root}{a["slug"]}/privacy/">Privacy Policy</a></li>')
+    return '<ul>' + ''.join(rows) + '</ul>'
+
+
 def fill(text, root):
     op = site.get('operator_name')
     rep = {
@@ -48,6 +60,7 @@ def fill(text, root):
         '{{OPERATOR_SENTENCE}}': (f'The apps and this website are operated by {esc(op)} (“we”, “us”).' if op else
                                   'In these terms, “we” and “us” mean the developer of the PassCresta apps.'),
         '{{STUDY_MATERIALS}}': read('study_materials.html'),
+        '{{APP_LINKS}}': app_links(root),
     }
     for k, v in rep.items():
         text = text.replace(k, v)
@@ -72,7 +85,7 @@ nav.main a:hover,nav.main a[aria-current]{color:var(--red)}
 .hero .eyebrow{display:inline-block;color:#fff;border-left:4px solid var(--red);padding-left:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
 .hero h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:0 0 14px}
 .hero p{max-width:640px;margin:0;color:#D6DEEC;font-size:18px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:-36px 0 56px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:-36px 0 56px}
 .card{background:#fff;border-radius:var(--radius);box-shadow:0 1px 2px rgba(11,28,65,.06),0 8px 24px rgba(11,28,65,.08);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(11,28,65,.08),0 14px 32px rgba(11,28,65,.12);color:inherit}
 .card .img{aspect-ratio:16/10;background:#E9EEF5}
@@ -80,6 +93,7 @@ nav.main a:hover,nav.main a[aria-current]{color:var(--red)}
 .card .body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
 .card .label{font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
 .card h2{font-size:21px;margin:6px 0 8px;color:var(--navy)}
+.card .soon{display:inline-block;background:#FDECEF;color:var(--red);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
 .card p{margin:0 0 16px;color:var(--muted)}
 .card .more{margin-top:auto;font-weight:700;color:var(--navy)}
 @media (max-width:900px){.cards{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
@@ -111,7 +125,7 @@ footer.foot p{margin:10px 0 0}
 """
 
 
-def page(path, title, body, desc, current=None, hero=None):
+def page(path, title, body, desc, current=None, hero=None, image=None):
     depth = path.strip('/').count('/') + 1 if path.strip('/') else 0
     root = '../' * depth
     if path.endswith('.html'):
@@ -131,8 +145,14 @@ def page(path, title, body, desc, current=None, hero=None):
 <link rel="icon" type="image/png" sizes="32x32" href="{root}img/favicon-32.png">
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}css/site.css">
+<meta name="robots" content="{'noindex' if path.endswith('.html') else 'index, follow'}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PassCresta">
+<meta property="og:url" content="{esc(canon)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{esc(site['base_url'].rstrip('/') + '/' + (image or 'img/passcresta-logo.png'))}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1C41">
 </head>
 <body>
@@ -178,11 +198,11 @@ def build(cname=False):
     # Home
     cards = ''.join(f'''<a class="card" href="{{{{ROOT}}}}{a["slug"]}/">
 <div class="img"><img src="{{{{ROOT}}}}{a["image"]}" alt="{esc(a["image_alt"])}" width="960" height="600"{' loading="lazy"' if i else ''}></div>
-<div class="body"><span class="label">{esc(a["card_label"])}</span><h2>{esc(a["name"])}</h2><p>{esc(a["card_text"])}</p><span class="more">Learn more →</span></div></a>''' for i, a in enumerate(apps))
+<div class="body"><span class="label">{esc(a["card_label"])}{'' if a.get('app_store_url') else '<span class="soon">Coming soon</span>'}</span><h2>{esc(a["name"])}</h2><p>{esc(a["card_text"])}</p><span class="more">Learn more →</span></div></a>''' for i, a in enumerate(apps))
     hero = '''<section class="hero"><div class="wrap"><span class="eyebrow">PassCresta</span><h1>U.S. Exam Prep</h1>
-<p>Focused study apps for U.S. exams, with clear explanations and one-time pricing. No ads, no subscriptions.</p></div></section>'''
-    pages.append(page('/', 'PassCresta – U.S. Exam Prep', f'<div class="wrap"><section id="apps" class="cards" aria-label="Apps">{cards}</section></div>',
-                      'PassCresta study apps for the FAA Part 107 drone test, CDL knowledge tests and the U.S. citizenship civics test.', 'apps', hero))
+<p>Focused iPhone and iPad study apps for U.S. exams, with clear explanations and one-time pricing. No ads, no subscriptions.</p></div></section>'''
+    pages.append(page('/', 'PassCresta – Exam Prep Apps: Part 107, CDL, Citizenship, EPA 608', f'<div class="wrap"><section id="apps" class="cards" aria-label="Apps">{cards}</section></div>',
+                      'Exam prep apps for iPhone and iPad: FAA Part 107, CDL permit, U.S. citizenship civics and EPA 608 (coming soon). One-time purchase, no ads.', 'apps', hero))
     # App pages + per-app privacy
     plist = ''
     for a in apps:
@@ -204,25 +224,25 @@ def build(cname=False):
 <h2>About this app</h2>{a["about_html"]}
 <p><a href="{{{{ROOT}}}}{s}/privacy/">Privacy Policy for {esc(a["name"])}</a> · <a href="{{{{ROOT}}}}support/">Support</a></p>
 </article></div>'''
-        pages.append(page(f'/{s}/', f'{a["name"]} – PassCresta', body, a['card_text'], 'apps'))
+        pages.append(page(f'/{s}/', a.get('seo_title') or f'{a["name"]} – PassCresta', body, a.get('seo_desc') or a['card_text'], 'apps', image=a['image']))
         pages.append(doc_page(f'/{s}/privacy/', f'Privacy Policy – {a["name"]}', f'{a["name"]} Privacy Policy', read(a['privacy_file']),
-                              f'How {a["name"]} handles your data.', crumb=f'<a href="{{{{ROOT}}}}privacy/">Privacy Policy</a> › {esc(a["short_name"])}'))
+                              f'Privacy policy for {a["name"]}: no account, no ads, no tracking; study progress stays on your device.', crumb=f'<a href="{{{{ROOT}}}}privacy/">Privacy Policy</a> › {esc(a["short_name"])}'))
         plist += f'<li><a href="{{{{ROOT}}}}{s}/privacy/">{esc(a["name"])} Privacy Policy</a></li>'
     pages.append(doc_page('/privacy/', 'Privacy Policy – PassCresta', 'Privacy Policy',
                           f'<p class="lead">Each PassCresta app has its own privacy policy. In short: no account, no ads, no analytics or tracking, and your study progress stays on your device.</p><ul class="list">{plist}</ul><p>This website does not use cookies, analytics or tracking. Like any website host, our hosting provider may keep standard server logs (such as IP address and pages requested) for security and operation.</p><p>Questions about privacy: {{{{CONTACT}}}}</p>',
-                          'Privacy policies for the PassCresta apps.'))
-    pages.append(doc_page('/terms/', 'Terms of Use – PassCresta', 'Terms of Use', read('terms.html'), 'Terms of use for the PassCresta website and study materials.'))
-    pages.append(doc_page('/user-agreement/', 'User Agreement – PassCresta', 'User Agreement', read('user_agreement.html'), 'User agreement for the PassCresta apps.'))
+                          'Privacy policies for the PassCresta apps: Part 107, CDL, Citizenship and EPA 608. No accounts, no ads, no tracking.'))
+    pages.append(doc_page('/terms/', 'Terms of Use – PassCresta', 'Terms of Use', read('terms.html'), 'Terms of use for the PassCresta website and study materials, including the no-guarantee notice for exam results.'))
+    pages.append(doc_page('/user-agreement/', 'User Agreement – PassCresta', 'User Agreement', read('user_agreement.html'), 'User agreement for the PassCresta apps, with the Apple Standard EULA, one-time purchase and restore terms.'))
     pages.append(page('/support/', 'Support – PassCresta',
                       f'<div class="wrap"><article class="panel"><h1>Support</h1>{read("support.html")}</article></div>',
-                      'Get help with PassCresta apps, report a problem and restore purchases.', 'support'))
+                      'Get help with the PassCresta apps: contact support, report a question, restore a purchase, refunds and App Store links.', 'support'))
     page('404.html', 'Page not found – PassCresta',
          '<div class="wrap"><article class="panel"><h1>Page not found</h1><p>The page you are looking for does not exist. Go to the <a href="/">home page</a>.</p></article></div>',
          'Page not found.')
     base = site['base_url'].rstrip('/')
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        ''.join(f'<url><loc>{base}{p}</loc></url>\n' for p in pages) + '</urlset>\n')
+        ''.join(f'<url><loc>{base}{p}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for p in pages) + '</urlset>\n')
     open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
     if cname:

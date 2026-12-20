@@ -4,8 +4,9 @@
   "base_url": "https://www.passcresta.com",
   "support_email": "caglarsezis@gmail.com",
   "operator_name": null,
-  "effective_date": "December 12, 2026",
+  "effective_date": "December 21, 2026",
   "apple_eula_url": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
   "apple_refund_url": "https://reportaproblem.apple.com/",
-  "app_store_badge": "img/app-store-badge.svg"
+  "app_store_badge": "img/app-store-badge.svg",
+  "lastmod": "2026-12-21"
 }
