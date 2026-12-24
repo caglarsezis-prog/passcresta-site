@@ -114,6 +114,7 @@ main.page{padding:40px 0 64px}
 .box{border:1px solid var(--line);border-radius:12px;padding:4px 20px 12px}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
 ul.check{padding-left:0;list-style:none}ul.check li{padding-left:28px;position:relative;margin:8px 0}
+.faq h3{color:var(--navy);font-size:17px;margin:20px 0 4px}.faq p{margin:0 0 8px}
 ul.check li:before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--red)}
 .notice{border:2px solid var(--navy);border-radius:12px;padding:6px 24px 14px;margin:32px 0;background:#F8FAFD}
 .notice h2{margin-top:18px}
@@ -125,7 +126,7 @@ footer.foot p{margin:10px 0 0}
 """
 
 
-def page(path, title, body, desc, current=None, hero=None, image=None):
+def page(path, title, body, desc, current=None, hero=None, image=None, head=''):
     depth = path.strip('/').count('/') + 1 if path.strip('/') else 0
     root = '../' * depth
     if path.endswith('.html'):
@@ -154,7 +155,7 @@ def page(path, title, body, desc, current=None, hero=None, image=None):
 <meta property="og:image" content="{esc(site['base_url'].rstrip('/') + '/' + (image or 'img/passcresta-logo.png'))}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1C41">
-</head>
+{head}</head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top"><div class="wrap">
@@ -188,6 +189,10 @@ def doc_page(path, title, h1, content, desc, current=None, crumb=None):
     return page(path, title, body, desc, current)
 
 
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+
+
 def build(cname=False):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -201,8 +206,15 @@ def build(cname=False):
 <div class="body"><span class="label">{esc(a["card_label"])}{'' if a.get('app_store_url') else '<span class="soon">Coming soon</span>'}</span><h2>{esc(a["name"])}</h2><p>{esc(a["card_text"])}</p><span class="more">Learn more →</span></div></a>''' for i, a in enumerate(apps))
     hero = '''<section class="hero"><div class="wrap"><span class="eyebrow">PassCresta</span><h1>U.S. Exam Prep</h1>
 <p>Focused iPhone and iPad study apps for U.S. exams, with clear explanations and one-time pricing. No ads, no subscriptions.</p></div></section>'''
+    base = site['base_url'].rstrip('/')
+    org = {'@type': 'Organization', 'name': 'PassCresta', 'url': base + '/', 'logo': base + '/img/passcresta-logo.png'}
+    home_ld = ld({'@context': 'https://schema.org', '@graph': [
+        dict(org, **{'@id': base + '/#org'}),
+        {'@type': 'WebSite', 'name': 'PassCresta', 'url': base + '/', 'publisher': {'@id': base + '/#org'}},
+        {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{base}/{a["slug"]}/', 'name': a['name']} for i, a in enumerate(apps)]}]})
+    live = [a['short_name'] for a in apps if a.get('app_store_url')]
     pages.append(page('/', 'PassCresta – Exam Prep Apps: Part 107, CDL, Citizenship, EPA 608', f'<div class="wrap"><section id="apps" class="cards" aria-label="Apps">{cards}</section></div>',
-                      'Exam prep apps for iPhone and iPad: FAA Part 107, CDL permit, U.S. citizenship civics and EPA 608 (coming soon). One-time purchase, no ads.', 'apps', hero))
+                      'Exam prep apps for iPhone and iPad: FAA Part 107 drone test, CDL practice test, U.S. citizenship civics and EPA 608 certification. One-time purchase, no ads.', 'apps', hero, head=home_ld))
     # App pages + per-app privacy
     plist = ''
     for a in apps:
@@ -214,6 +226,24 @@ def build(cname=False):
         else:
             cta = f'<p class="status">{esc(a["status_text"])}</p>'
         inside = ''.join(f'<li>{esc(x)}</li>' for x in a['inside'])
+        faq = a.get('faq') or []
+        faq_html = ('<section class="faq"><h2>Frequently asked questions</h2>' + ''.join(f'<h3>{esc(q)}</h3><p>{esc(t)}</p>' for q, t in faq) + '</section>') if faq else ''
+        url = f'{base}/{s}/'
+        graph = [
+            {'@type': 'MobileApplication', 'name': a['name'], 'operatingSystem': 'iOS', 'applicationCategory': 'EducationalApplication',
+             'description': a.get('seo_desc') or a['card_text'], 'image': base + '/' + a['image'], 'url': url,
+             'publisher': org, 'inLanguage': 'en',
+             **({'downloadUrl': a['app_store_url'], 'installUrl': a['app_store_url'],
+                 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock'}} if a.get('app_store_url') else {})},
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Apps', 'item': base + '/'},
+                {'@type': 'ListItem', 'position': 2, 'name': a['short_name'], 'item': url}]}]
+        if faq:
+            graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': t}} for q, t in faq]})
+        head = ld({'@context': 'https://schema.org', '@graph': graph})
+        if a.get('app_store_url') and a.get('app_id'):
+            head = f'<meta name="apple-itunes-app" content="app-id={esc(a["app_id"])}">\n' + head
+        bottom_cta = f'<p>{cta}</p>' if a.get('app_store_url') else ''
         body = f'''<div class="wrap"><article class="panel">
 <p class="crumb"><a href="{{{{ROOT}}}}#apps">Apps</a> › {esc(a["short_name"])}</p>
 <div class="apphead"><div class="img"><img src="{{{{ROOT}}}}{a["image"]}" alt="{esc(a["image_alt"])}" width="960" height="600"></div>
@@ -221,10 +251,11 @@ def build(cname=False):
 <h2>{esc(a["exam_title"])}</h2>{a["exam_html"]}
 <h2>What’s inside</h2><ul class="check">{inside}</ul>
 <div class="grid2"><div class="box"><h2>Try it free</h2>{a["free_html"]}</div><div class="box"><h2>Full access</h2>{a["full_html"]}</div></div>
+{faq_html}{bottom_cta}
 <h2>About this app</h2>{a["about_html"]}
 <p><a href="{{{{ROOT}}}}{s}/privacy/">Privacy Policy for {esc(a["name"])}</a> · <a href="{{{{ROOT}}}}support/">Support</a></p>
 </article></div>'''
-        pages.append(page(f'/{s}/', a.get('seo_title') or f'{a["name"]} – PassCresta', body, a.get('seo_desc') or a['card_text'], 'apps', image=a['image']))
+        pages.append(page(f'/{s}/', a.get('seo_title') or f'{a["name"]} – PassCresta', body, a.get('seo_desc') or a['card_text'], 'apps', image=a['image'], head=head))
         pages.append(doc_page(f'/{s}/privacy/', f'Privacy Policy – {a["name"]}', f'{a["name"]} Privacy Policy', read(a['privacy_file']),
                               f'Privacy policy for {a["name"]}: no account, no ads, no tracking; study progress stays on your device.', crumb=f'<a href="{{{{ROOT}}}}privacy/">Privacy Policy</a> › {esc(a["short_name"])}'))
         plist += f'<li><a href="{{{{ROOT}}}}{s}/privacy/">{esc(a["name"])} Privacy Policy</a></li>'
@@ -239,7 +270,6 @@ def build(cname=False):
     page('404.html', 'Page not found – PassCresta',
          '<div class="wrap"><article class="panel"><h1>Page not found</h1><p>The page you are looking for does not exist. Go to the <a href="/">home page</a>.</p></article></div>',
          'Page not found.')
-    base = site['base_url'].rstrip('/')
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'<url><loc>{base}{p}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for p in pages) + '</urlset>\n')

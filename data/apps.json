@@ -1,115 +1,145 @@
 [
-  {
-    "slug": "flypoint",
-    "name": "Part 107 Test: PassCresta",
-    "short_name": "Part 107 Prep",
-    "card_label": "Flypoint · FAA Part 107",
-    "card_text": "Prepare for the FAA Part 107 drone pilot exam.",
-    "image": "img/flypoint-card.webp",
-    "image_alt": "Illustration of a small quadcopter drone",
-    "app_store_url": "https://apps.apple.com/us/app/part-107-test-passcresta/id6846958590",
-    "status_text": "Available on the App Store for iPhone and iPad.",
-    "exam_title": "The exam",
-    "exam_html": "<p>Part 107 Test: PassCresta helps you study for the FAA Part 107 remote pilot knowledge test, the test you take to earn a remote pilot certificate for flying small drones commercially in the United States.</p>",
-    "inside": [
-      "400 practice questions in five areas: regulations, airspace, weather, loading and performance, and operations",
-      "39 questions built on sectional chart and figure excerpts from FAA public training materials, with zoom",
-      "An explanation for every answer, a note on why each wrong answer is wrong, and the regulation or handbook it comes from",
-      "Practice exams with 60 questions, a 2-hour timer and a 70% passing score, plus a 10-question mini exam",
-      "Bookmarks, a list of your mistakes and progress by area, saved on your device",
-      "App screens in 11 languages, with a study translation under each question (questions stay in English, the language of the test)",
-      "No ads and no account. Works offline"
-    ],
-    "free_html": "<p>The free version opens 15 questions, 3 from each of the five areas, and a 10-question mini exam built from them. Nothing to sign up for.</p>",
-    "full_html": "<p>Full access is a one-time in-app purchase through the App Store. It opens all 400 questions and the full 60-question practice exam. No subscription. You can restore it on another device with the same Apple Account.</p>",
-    "about_html": "<p>Part 107 Test: PassCresta is an independent study tool. It is not affiliated with or endorsed by the Federal Aviation Administration (FAA), and the practice questions are not official test questions.</p>",
-    "privacy_file": "privacy/flypoint.html",
-    "seo_title": "Part 107 Test Prep App – FAA Drone Exam Practice | PassCresta",
-    "seo_desc": "FAA Part 107 drone test prep for iPhone and iPad: 400 practice questions with explanations and 60-question practice exams. One-time purchase, no ads."
-  },
-  {
-    "slug": "cdl",
-    "name": "CDL Permit Test: PassCresta",
-    "short_name": "CDL",
-    "card_label": "PassCresta CDL",
-    "card_text": "Study for your commercial driver’s license knowledge tests.",
-    "image": "img/cdl-card.webp",
-    "image_alt": "PassCresta CDL emblem",
-    "app_store_url": "https://apps.apple.com/us/app/cdl-permit-test-passcresta/id6846841163",
-    "status_text": "Available on the App Store for iPhone and iPad.",
-    "exam_title": "The tests",
-    "exam_html": "<p>CDL Permit Test: PassCresta helps you study for three commercial driver’s license (CDL) knowledge tests:</p><ul><li><strong>General Knowledge</strong>, the test every CDL applicant takes</li><li><strong>Air Brakes</strong>, for vehicles with air brakes</li><li><strong>Combination Vehicles</strong>, for tractor-trailers and other combinations (Class A)</li></ul>",
-    "inside": [
-      "500 practice questions written from the New York State DMV Commercial Driver’s Manual (CDL-10), with references to federal rules (49 CFR) where they apply",
-      "An explanation for every answer, with the manual section it comes from",
-      "Practice exams: General Knowledge 50, Air Brakes 25 and Combination Vehicles 20 questions, 80% to pass",
-      "Study by topic, quick mixed practice, bookmarks and a list of your mistakes",
-      "Read aloud and an optional daily study reminder",
-      "App screens in 11 languages, with a study translation under each question",
-      "No ads and no account. Works offline"
-    ],
-    "free_html": "<p>The free version opens the same 10 questions every time (5 General Knowledge, 3 Air Brakes, 2 Combination Vehicles) and shortened practice exams built from them.</p>",
-    "full_html": "<p>Full access is a one-time in-app purchase through the App Store. It opens all 500 questions and full-length practice exams for all three tests. No subscription. You can restore it on another device with the same Apple Account.</p>",
-    "about_html": "<p>Tanker, Hazmat, Passenger, School Bus and Doubles/Triples endorsement tests and state-specific supplements are not included. CDL Permit Test: PassCresta is an independent study tool. It is not affiliated with or endorsed by FMCSA, any state DMV or any government agency. Question counts and time limits of the real test vary by state.</p>",
-    "privacy_file": "privacy/cdl.html",
-    "seo_title": "CDL Permit Test Prep App – Practice Questions | PassCresta",
-    "seo_desc": "CDL permit test prep for iPhone and iPad: 500 questions for General Knowledge, Air Brakes and Combination Vehicles. One-time purchase, no ads."
-  },
-  {
-    "slug": "citizenship",
-    "name": "Citizenship Test: PassCresta",
-    "short_name": "Citizenship",
-    "card_label": "PassCresta Citizenship",
-    "card_text": "Practice U.S. citizenship civics, interview questions, and English reading and writing.",
-    "image": "img/citizenship-card.webp",
-    "image_alt": "PassCresta Citizenship emblem: an open book with a star",
-    "app_store_url": "https://apps.apple.com/us/app/citizenship-test-passcresta/id6846740421",
-    "status_text": "Available on the App Store for iPhone and iPad.",
-    "exam_title": "The test",
-    "exam_html": "<p>Citizenship Test: PassCresta helps you prepare for the civics and English parts of the U.S. naturalization interview. There are two civics tests, and the app covers both:</p><ul><li><strong>2025 civics test: 128 questions.</strong> The current version for most new applicants. The mock test asks up to 20 questions; 12 correct answers pass.</li><li><strong>2008 civics test: 100 questions.</strong> For applicants who filed before the 2025 version took effect. The mock test asks up to 10 questions; 6 correct answers pass.</li></ul><p>Answer one question about your filing date and the app opens the right test. You can switch at any time. Questions and accepted answers come word for word from the civics test materials USCIS publishes on uscis.gov. USCIS decides which questions you are asked at your interview.</p>",
-    "inside": [
-      "Study cards, multiple-choice practice and a mock test that stops the way the real one does",
-      "Interview rehearsal: hear the question read aloud, answer, then compare with the accepted answers",
-      "English reading and writing practice from the USCIS vocabulary lists",
-      "65/20 option for applicants who qualify",
-      "Study support in Spanish and 9 other languages: app screens and a translation under each question (official questions and answers stay in English)",
-      "No ads and no account. Works offline"
-    ],
-    "free_html": "<p>The free version opens 10 questions of each test for study cards, practice and interview rehearsal, plus the English reading and writing practice.</p>",
-    "full_html": "<p>Full access is a one-time in-app purchase through the App Store. It opens all 128 questions of the 2025 test, all 100 questions of the 2008 test and the mock tests. No subscription. You can restore it on another device with the same Apple Account.</p>",
-    "about_html": "<p>Citizenship Test: PassCresta is an independent study tool. It is not affiliated with or endorsed by U.S. Citizenship and Immigration Services (USCIS) or any government agency. The translations are study aids, not official USCIS translations.</p>",
-    "privacy_file": "privacy/citizenship.html",
-    "seo_title": "U.S. Citizenship Test App – 2025 Civics Practice | PassCresta",
-    "seo_desc": "U.S. citizenship test prep for iPhone and iPad: 2025 and 2008 civics questions, interview practice, English reading and writing. No ads."
-  },
-  {
-    "slug": "epa608",
-    "name": "EPA 608 Test: PassCresta",
-    "short_name": "EPA 608",
-    "card_label": "PassCresta EPA 608",
-    "card_text": "Study for the EPA Section 608 refrigerant technician exam: Core, Type I, II, III and Universal.",
-    "image": "img/epa608-card.webp",
-    "image_alt": "PassCresta EPA 608 emblem: a pressure gauge",
-    "app_store_url": null,
-    "status_text": "Coming soon to the App Store for iPhone and iPad.",
-    "seo_title": "EPA 608 Test Prep App – Core, Type I, II, III | PassCresta",
-    "seo_desc": "Coming soon: EPA 608 certification prep for HVAC technicians on iPhone. Core, Type I, II, III and Universal practice tests with sources. No ads.",
-    "exam_title": "The test",
-    "exam_html": "<p>EPA 608 Test: PassCresta helps you study for the EPA Section 608 technician certification test, which technicians who service or dispose of equipment containing refrigerant need in the United States:</p><ul><li><strong>Core</strong>, taken with every type</li><li><strong>Type I</strong>, small appliances</li><li><strong>Type II</strong>, high-pressure and very high-pressure appliances</li><li><strong>Type III</strong>, low-pressure appliances</li><li><strong>Universal</strong>, Core and all three types</li></ul><p>Under the federal rule (40 CFR 82 subpart F, Appendix D), a Type I, II or III test has 25 Core questions and 25 questions on that type; a Universal test has 100 questions. The passing score is 70% (84% for a mail-in Type I test). Certifying organizations report that EPA updated the test bank in 2026, with new questions on A2L and A3 refrigerants, and that the switch to the new exam takes place in early 2027.</p>",
-    "inside": [
-      "Original practice questions for Core, Type I, Type II and Type III, written from the federal rule (40 CFR Part 82 subpart F), EPA Section 608 pages and EPA SNAP rules, with ESCO Institute training material for some field-practice topics",
-      "Every question shows its source and the date it was checked",
-      "An explanation for every question, and why each wrong answer is wrong",
-      "Full-format practice tests: Core + Type I, II or III (50 questions) and Universal (100 questions), plus 25-question section practice",
-      "A 2027 section on A2L and A3 refrigerants, with sources",
-      "Study by topic, quick practice, mistakes, favorites, weak-topic practice and a readiness estimate",
-      "Exam-date countdown and an optional daily study reminder",
-      "Offline reference notes and an English–Spanish HVAC glossary; app screens in English and Spanish",
-      "No ads and no account. Works offline"
-    ],
-    "free_html": "<p>The free version opens the same 20 sample questions every time (5 from each section) with full explanations, and sample practice tests built from them. Nothing to sign up for.</p>",
-    "full_html": "<p>Full access is a one-time in-app purchase through the App Store. It opens every question and every practice test. No subscription. You can restore it on another device with the same Apple Account.</p>",
-    "about_html": "<p>EPA 608 Test: PassCresta is an independent study tool. It is not affiliated with or endorsed by the U.S. Environmental Protection Agency (EPA) or any certifying organization, and it does not issue certification. The practice questions are original and are not official test questions. The app is not a field safety guide: always follow the law, the equipment manufacturer and your employer.</p>",
-    "privacy_file": "privacy/epa608.html"
-  }
+    {
+        "slug": "flypoint",
+        "name": "Part 107 Test: PassCresta",
+        "short_name": "Part 107 Prep",
+        "card_label": "Flypoint · FAA Part 107",
+        "card_text": "Prepare for the FAA Part 107 drone pilot exam.",
+        "image": "img/flypoint-card.webp",
+        "image_alt": "Illustration of a small quadcopter drone",
+        "app_store_url": "https://apps.apple.com/us/app/part-107-test-passcresta/id6846958590",
+        "status_text": "Available on the App Store for iPhone and iPad.",
+        "exam_title": "The exam",
+        "exam_html": "<p>Part 107 Test: PassCresta helps you study for the FAA Part 107 remote pilot knowledge test, the test you take to earn a remote pilot certificate for flying small drones commercially in the United States.</p>",
+        "inside": [
+            "400 practice questions in five areas: regulations, airspace, weather, loading and performance, and operations",
+            "39 questions built on sectional chart and figure excerpts from FAA public training materials, with zoom",
+            "An explanation for every answer, a note on why each wrong answer is wrong, and the regulation or handbook it comes from",
+            "Practice exams with 60 questions, a 2-hour timer and a 70% passing score, plus a 10-question mini exam",
+            "Bookmarks, a list of your mistakes and progress by area, saved on your device",
+            "App screens in 11 languages, with a study translation under each question (questions stay in English, the language of the test)",
+            "No ads and no account. Works offline"
+        ],
+        "free_html": "<p>The free version opens 15 questions, 3 from each of the five areas, and a 10-question mini exam built from them. Nothing to sign up for.</p>",
+        "full_html": "<p>Full access is a one-time in-app purchase through the App Store. It opens all 400 questions and the full 60-question practice exam. No subscription. You can restore it on another device with the same Apple Account.</p>",
+        "about_html": "<p>Part 107 Test: PassCresta is an independent study tool. It is not affiliated with or endorsed by the Federal Aviation Administration (FAA), and the practice questions are not official test questions.</p>",
+        "privacy_file": "privacy/flypoint.html",
+        "seo_title": "Part 107 Test Prep App – FAA Drone Exam Practice | PassCresta",
+        "seo_desc": "FAA Part 107 drone test prep for iPhone and iPad: 400 practice questions with explanations and 60-question practice exams. One-time purchase, no ads.",
+        "app_id": "6846958590"
+    },
+    {
+        "slug": "cdl",
+        "name": "CDL Practice Test: PassCresta",
+        "short_name": "CDL",
+        "card_label": "PassCresta CDL",
+        "card_text": "Study for your commercial driver’s license knowledge tests.",
+        "image": "img/cdl-card.webp",
+        "image_alt": "PassCresta CDL emblem",
+        "app_store_url": "https://apps.apple.com/us/app/cdl-practice-test-passcresta/id6846841163",
+        "status_text": "Available on the App Store for iPhone and iPad.",
+        "exam_title": "The tests",
+        "exam_html": "<p>CDL Practice Test: PassCresta helps you study for three commercial driver’s license (CDL) knowledge tests:</p><ul><li><strong>General Knowledge</strong>, the test every CDL applicant takes</li><li><strong>Air Brakes</strong>, for vehicles with air brakes</li><li><strong>Combination Vehicles</strong>, for tractor-trailers and other combinations (Class A)</li></ul>",
+        "inside": [
+            "500 practice questions written from the New York State DMV Commercial Driver’s Manual (CDL-10), with references to federal rules (49 CFR) where they apply",
+            "An explanation for every answer, with the manual section it comes from",
+            "Practice exams: General Knowledge 50, Air Brakes 25 and Combination Vehicles 20 questions, 80% to pass",
+            "Study by topic, quick mixed practice, bookmarks and a list of your mistakes",
+            "Read aloud and an optional daily study reminder",
+            "App screens in 11 languages, with a study translation under each question",
+            "No ads and no account. Works offline"
+        ],
+        "free_html": "<p>The free version opens the same 10 questions every time (5 General Knowledge, 3 Air Brakes, 2 Combination Vehicles) and shortened practice exams built from them.</p>",
+        "full_html": "<p>Full access is a one-time in-app purchase through the App Store. It opens all 500 questions and full-length practice exams for all three tests. No subscription. You can restore it on another device with the same Apple Account.</p>",
+        "about_html": "<p>Tanker, Hazmat, Passenger, School Bus and Doubles/Triples endorsement tests and state-specific supplements are not included. CDL Practice Test: PassCresta is an independent study tool. It is not affiliated with or endorsed by FMCSA, any state DMV or any government agency. Question counts and time limits of the real test vary by state.</p>",
+        "privacy_file": "privacy/cdl.html",
+        "seo_title": "CDL Practice Test App – CDL Permit Test Prep | PassCresta",
+        "seo_desc": "CDL permit test prep for iPhone and iPad: 500 questions for General Knowledge, Air Brakes and Combination Vehicles. One-time purchase, no ads.",
+        "app_id": "6846841163"
+    },
+    {
+        "slug": "citizenship",
+        "name": "Citizenship Test: PassCresta",
+        "short_name": "Citizenship",
+        "card_label": "PassCresta Citizenship",
+        "card_text": "Practice U.S. citizenship civics, interview questions, and English reading and writing.",
+        "image": "img/citizenship-card.webp",
+        "image_alt": "PassCresta Citizenship emblem: an open book with a star",
+        "app_store_url": "https://apps.apple.com/us/app/citizenship-test-passcresta/id6846740421",
+        "status_text": "Available on the App Store for iPhone and iPad.",
+        "exam_title": "The test",
+        "exam_html": "<p>Citizenship Test: PassCresta helps you prepare for the civics and English parts of the U.S. naturalization interview. There are two civics tests, and the app covers both:</p><ul><li><strong>2025 civics test: 128 questions.</strong> The current version for most new applicants. The mock test asks up to 20 questions; 12 correct answers pass.</li><li><strong>2008 civics test: 100 questions.</strong> For applicants who filed before the 2025 version took effect. The mock test asks up to 10 questions; 6 correct answers pass.</li></ul><p>Answer one question about your filing date and the app opens the right test. You can switch at any time. Questions and accepted answers come word for word from the civics test materials USCIS publishes on uscis.gov. USCIS decides which questions you are asked at your interview.</p>",
+        "inside": [
+            "Study cards, multiple-choice practice and a mock test that stops the way the real one does",
+            "Interview rehearsal: hear the question read aloud, answer, then compare with the accepted answers",
+            "English reading and writing practice from the USCIS vocabulary lists",
+            "65/20 option for applicants who qualify",
+            "Study support in Spanish and 9 other languages: app screens and a translation under each question (official questions and answers stay in English)",
+            "No ads and no account. Works offline"
+        ],
+        "free_html": "<p>The free version opens 10 questions of each test for study cards, practice and interview rehearsal, plus the English reading and writing practice.</p>",
+        "full_html": "<p>Full access is a one-time in-app purchase through the App Store. It opens all 128 questions of the 2025 test, all 100 questions of the 2008 test and the mock tests. No subscription. You can restore it on another device with the same Apple Account.</p>",
+        "about_html": "<p>Citizenship Test: PassCresta is an independent study tool. It is not affiliated with or endorsed by U.S. Citizenship and Immigration Services (USCIS) or any government agency. The translations are study aids, not official USCIS translations.</p>",
+        "privacy_file": "privacy/citizenship.html",
+        "seo_title": "U.S. Citizenship Test App – 2025 Civics Practice | PassCresta",
+        "seo_desc": "U.S. citizenship test prep for iPhone and iPad: 2025 and 2008 civics questions, interview practice, English reading and writing. No ads.",
+        "app_id": "6846740421"
+    },
+    {
+        "slug": "epa608",
+        "name": "EPA 608 Test: PassCresta",
+        "short_name": "EPA 608",
+        "card_label": "PassCresta EPA 608",
+        "card_text": "Study for the EPA Section 608 refrigerant technician exam: Core, Type I, II, III and Universal.",
+        "image": "img/epa608-card.webp",
+        "image_alt": "PassCresta EPA 608 emblem: a pressure gauge",
+        "app_store_url": "https://apps.apple.com/us/app/epa-608-test-passcresta/id6850183818",
+        "status_text": "Available on the App Store for iPhone and iPad.",
+        "seo_title": "EPA 608 Practice Test App – Core, Type I, II, III, Universal | PassCresta",
+        "seo_desc": "EPA 608 certification practice test for iPhone and iPad: Core, Type I, II, III and Universal exams with explanations, sources and 2027 A2L topics. No ads.",
+        "exam_title": "The test",
+        "exam_html": "<p>EPA 608 Test: PassCresta helps you study for the EPA Section 608 technician certification test, which technicians who service or dispose of equipment containing refrigerant need in the United States:</p><ul><li><strong>Core</strong>, taken with every type</li><li><strong>Type I</strong>, small appliances</li><li><strong>Type II</strong>, high-pressure and very high-pressure appliances</li><li><strong>Type III</strong>, low-pressure appliances</li><li><strong>Universal</strong>, Core and all three types</li></ul><p>Under the federal rule (40 CFR 82 subpart F, Appendix D), a Type I, II or III test has 25 Core questions and 25 questions on that type; a Universal test has 100 questions. The passing score is 70% (84% for a mail-in Type I test). Certifying organizations report that EPA updated the test bank in 2026, with new questions on A2L and A3 refrigerants, and that the switch to the new exam takes place in early 2027.</p>",
+        "inside": [
+            "Original practice questions for Core, Type I, Type II and Type III, written from the federal rule (40 CFR Part 82 subpart F), EPA Section 608 pages and EPA SNAP rules, with ESCO Institute training material for some field-practice topics",
+            "Every question shows its source and the date it was checked",
+            "An explanation for every question, and why each wrong answer is wrong",
+            "Full-format practice tests: Core + Type I, II or III (50 questions) and Universal (100 questions), plus 25-question section practice",
+            "A 2027 section on A2L and A3 refrigerants, with sources",
+            "Study by topic, quick practice, mistakes, favorites, weak-topic practice and a readiness estimate",
+            "Exam-date countdown and an optional daily study reminder",
+            "Offline reference notes and an English–Spanish HVAC glossary; app screens in English and Spanish",
+            "No ads and no account. Works offline"
+        ],
+        "free_html": "<p>The free version opens the same 20 sample questions every time (5 from each section) with full explanations, and sample practice tests built from them. Nothing to sign up for.</p>",
+        "full_html": "<p>Full access is a one-time in-app purchase through the App Store. It opens every question and every practice test. No subscription. You can restore it on another device with the same Apple Account.</p>",
+        "about_html": "<p>EPA 608 Test: PassCresta is an independent study tool. It is not affiliated with or endorsed by the U.S. Environmental Protection Agency (EPA) or any certifying organization, and it does not issue certification. The practice questions are original and are not official test questions. The app is not a field safety guide: always follow the law, the equipment manufacturer and your employer.</p>",
+        "privacy_file": "privacy/epa608.html",
+        "app_id": "6850183818",
+        "faq": [
+            [
+                "What does the EPA 608 test cover?",
+                "The EPA Section 608 technician test has a Core section and three types: Type I (small appliances), Type II (high-pressure appliances) and Type III (low-pressure appliances). Universal certification means passing Core and all three types. A Type I, II or III test has 25 Core and 25 type questions; the passing score is 70%."
+            ],
+            [
+                "Is the EPA 608 exam changing in 2027?",
+                "Certifying organizations report that EPA updated the test bank in 2026, with new questions on A2L and A3 refrigerants, and that the switch to the new exam takes place in early 2027. The app has a 2027 section on A2L and A3 refrigerants, with sources."
+            ],
+            [
+                "Can I try the app for free?",
+                "Yes. The free version opens the same 20 sample questions every time, 5 from each section, with full explanations, plus sample practice tests built from them."
+            ],
+            [
+                "How much does full access cost?",
+                "Full access is a one-time in-app purchase through the App Store, with no subscription. The price is shown in the App Store in your local currency."
+            ],
+            [
+                "Is the app available in Spanish?",
+                "Yes. App screens are in English and Spanish, and an English–Spanish HVAC glossary is included."
+            ],
+            [
+                "Does the app issue EPA certification?",
+                "No. EPA 608 Test: PassCresta is an independent study tool. Certification comes from an EPA-approved certifying organization, and the practice questions are not official test questions."
+            ]
+        ]
+    }
 ]
