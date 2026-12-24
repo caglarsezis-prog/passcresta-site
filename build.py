@@ -183,9 +183,9 @@ def page(path, title, body, desc, current=None, hero=None, image=None, head=''):
     return path
 
 
-def doc_page(path, title, h1, content, desc, current=None, crumb=None):
+def doc_page(path, title, h1, content, desc, current=None, crumb=None, effective=None):
     c = f'<p class="crumb">{crumb}</p>' if crumb else ''
-    body = f'<div class="wrap"><article class="panel">{c}<h1>{esc(h1)}</h1><p class="meta">Effective date: {esc(site["effective_date"])}</p>{content}</article></div>'
+    body = f'<div class="wrap"><article class="panel">{c}<h1>{esc(h1)}</h1><p class="meta">Effective date: {esc(effective or site["effective_date"])}</p>{content}</article></div>'
     return page(path, title, body, desc, current)
 
 
@@ -259,6 +259,30 @@ def build(cname=False):
         pages.append(doc_page(f'/{s}/privacy/', f'Privacy Policy – {a["name"]}', f'{a["name"]} Privacy Policy', read(a['privacy_file']),
                               f'Privacy policy for {a["name"]}: no account, no ads, no tracking; study progress stays on your device.', crumb=f'<a href="{{{{ROOT}}}}privacy/">Privacy Policy</a> › {esc(a["short_name"])}'))
         plist += f'<li><a href="{{{{ROOT}}}}{s}/privacy/">{esc(a["name"])} Privacy Policy</a></li>'
+    # PassCresta Road (navigation app, subscription; separate from the exam apps)
+    RD = 'December 25, 2026'
+    road_body = f'''<div class="wrap"><article class="panel">
+<h1>PassCresta Road</h1>
+<p class="lead">Offline navigation and trip costs for trucks, motorhomes, vans and cars in Europe, Turkey and the USA.</p>
+<p class="status">Coming soon to the App Store and Google Play.</p>
+<h2>What it does</h2><ul class="check">
+<li>Fuel cost and fuel needed for any trip, in km or miles, L/100 km, US mpg or UK mpg, per litre or gallon.</li>
+<li>7 vehicle profiles with height, width, length and weight.</li>
+<li>Routes that take your vehicle’s size and weight into account, using the road restrictions in the map data.</li>
+<li>Offline maps, turn-by-turn navigation with voice guidance, alternative routes, stops, and truck and RV parking.</li>
+<li>No account, no ads, no tracking. Your data stays on your phone. Available in 11 languages.</li></ul>
+<h2>Free and Pro</h2><p>The fuel cost calculator and trip planner are free within the limits shown in the app. PassCresta Road Pro adds offline navigation, map downloads and updates, and unlimited calculations and trips, as a 6-month or 1-year subscription.</p>
+<p><a href="{{{{ROOT}}}}road/privacy/">Privacy Policy</a> · <a href="{{{{ROOT}}}}road/terms/">Terms of Use</a> · <a href="{{{{ROOT}}}}support/">Support</a></p>
+<p class="meta">Map data © OpenStreetMap contributors. Always follow road signs and local rules.</p>
+</article></div>'''
+    pages.append(page('/road/', 'PassCresta Road – Truck & RV Offline Navigation, Fuel Cost', road_body,
+                      'PassCresta Road: offline navigation for trucks, motorhomes and vans with routes by vehicle size and weight, fuel cost calculator, trip planner and parking.'))
+    crumb_r = '<a href="{{ROOT}}road/">PassCresta Road</a>'
+    pages.append(doc_page('/road/privacy/', 'Privacy Policy – PassCresta Road', 'PassCresta Road Privacy Policy', read('road/privacy.html'),
+                          'Privacy policy for PassCresta Road: no account, no ads, no tracking; location, vehicles and trips stay on your device.', crumb=crumb_r, effective=RD))
+    pages.append(doc_page('/road/terms/', 'Terms of Use – PassCresta Road', 'PassCresta Road Terms of Use', read('road/terms.html'),
+                          'Terms of use for PassCresta Road: navigation safety notice, map data, and PassCresta Road Pro auto-renewing subscription terms.', crumb=crumb_r, effective=RD))
+    plist += '<li><a href="{{ROOT}}road/privacy/">PassCresta Road Privacy Policy</a> (see also the <a href="{{ROOT}}road/terms/">PassCresta Road Terms of Use</a>)</li>'
     pages.append(doc_page('/privacy/', 'Privacy Policy – PassCresta', 'Privacy Policy',
                           f'<p class="lead">Each PassCresta app has its own privacy policy. In short: no account, no ads, no analytics or tracking, and your study progress stays on your device.</p><ul class="list">{plist}</ul><p>This website does not use cookies, analytics or tracking. Like any website host, our hosting provider may keep standard server logs (such as IP address and pages requested) for security and operation.</p><p>Questions about privacy: {{{{CONTACT}}}}</p>',
                           'Privacy policies for the PassCresta apps: Part 107, CDL, Citizenship and EPA 608. No accounts, no ads, no tracking.'))
