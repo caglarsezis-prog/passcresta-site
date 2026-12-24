@@ -43,6 +43,7 @@ main.page{padding:40px 0 64px}
 .box{border:1px solid var(--line);border-radius:12px;padding:4px 20px 12px}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
 ul.check{padding-left:0;list-style:none}ul.check li{padding-left:28px;position:relative;margin:8px 0}
+.faq h3{color:var(--navy);font-size:17px;margin:20px 0 4px}.faq p{margin:0 0 8px}
 ul.check li:before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--red)}
 .notice{border:2px solid var(--navy);border-radius:12px;padding:6px 24px 14px;margin:32px 0;background:#F8FAFD}
 .notice h2{margin-top:18px}
