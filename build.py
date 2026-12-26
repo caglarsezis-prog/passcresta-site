@@ -301,6 +301,8 @@ def build(cname=False):
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
     if site.get('indexnow_key'):  # IndexNow (Bing, Yandex, ...): key file at the site root
         open(os.path.join(OUT, site['indexnow_key'] + '.txt'), 'w', encoding='utf-8', newline='').write(site['indexnow_key'])
+    # Google Search Console ownership verification; keep on every deployment.
+    open(os.path.join(OUT, 'googleb805d4357831a267.html'), 'w', encoding='utf-8', newline='\n').write('google-site-verification: googleb805d4357831a267.html\n')
     if cname:
         open(os.path.join(OUT, 'CNAME'), 'w', encoding='utf-8', newline='\n').write(base.split('://', 1)[1] + '\n')
     print('built', len(pages), 'pages ->', OUT)
