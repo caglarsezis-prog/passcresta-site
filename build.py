@@ -204,7 +204,7 @@ def build(cname=False):
     cards = ''.join(f'''<a class="card" href="{{{{ROOT}}}}{a["slug"]}/">
 <div class="img"><img src="{{{{ROOT}}}}{a["image"]}" alt="{esc(a["image_alt"])}" width="960" height="600"{' loading="lazy"' if i else ''}></div>
 <div class="body"><span class="label">{esc(a["card_label"])}{'' if a.get('app_store_url') else '<span class="soon">Coming soon</span>'}</span><h2>{esc(a["name"])}</h2><p>{esc(a["card_text"])}</p><span class="more">Learn more →</span></div></a>''' for i, a in enumerate(apps))
-    hero = '''<section class="hero"><div class="wrap"><span class="eyebrow">PassCresta</span><h1>U.S. Exam Prep</h1>
+    hero = '''<section class="hero"><div class="wrap"><span class="eyebrow">PassCresta</span><h1>U.S. Exam Prep for 2027</h1>
 <p>Focused iPhone and iPad study apps for U.S. exams, with clear explanations and one-time pricing. No ads, no subscriptions.</p></div></section>'''
     base = site['base_url'].rstrip('/')
     org = {'@type': 'Organization', 'name': 'PassCresta', 'url': base + '/', 'logo': base + '/img/passcresta-logo.png'}
@@ -213,8 +213,8 @@ def build(cname=False):
         {'@type': 'WebSite', 'name': 'PassCresta', 'url': base + '/', 'publisher': {'@id': base + '/#org'}},
         {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{base}/{a["slug"]}/', 'name': a['name']} for i, a in enumerate(apps)]}]})
     live = [a['short_name'] for a in apps if a.get('app_store_url')]
-    pages.append(page('/', 'PassCresta – Exam Prep Apps: Part 107, CDL, Citizenship, EPA 608', f'<div class="wrap"><section id="apps" class="cards" aria-label="Apps">{cards}</section></div>',
-                      'Exam prep apps for iPhone and iPad: FAA Part 107 drone test, CDL practice test, U.S. citizenship civics and EPA 608 certification. One-time purchase, no ads.', 'apps', hero, head=home_ld))
+    pages.append(page('/', 'PassCresta – 2027 Exam Prep: Part 107, CDL, Citizenship, EPA 608', f'<div class="wrap"><section id="apps" class="cards" aria-label="Apps">{cards}</section></div>',
+                      'Prepare for U.S. exams in 2027: FAA Part 107, CDL, citizenship civics and EPA 608 certification. iPhone and iPad study apps. One-time purchase, no ads.', 'apps', hero, head=home_ld))
     # App pages + per-app privacy
     plist = ''
     for a in apps:
@@ -294,9 +294,10 @@ def build(cname=False):
     page('404.html', 'Page not found – PassCresta',
          '<div class="wrap"><article class="panel"><h1>Page not found</h1><p>The page you are looking for does not exist. Go to the <a href="/">home page</a>.</p></article></div>',
          'Page not found.')
+    page_lastmods = {p: '2026-12-30' for p in ('/', '/cdl/', '/flypoint/', '/citizenship/', '/epa608/')}
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        ''.join(f'<url><loc>{base}{p}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for p in pages) + '</urlset>\n')
+        ''.join(f'<url><loc>{base}{p}</loc><lastmod>{page_lastmods.get(p, LASTMOD)}</lastmod></url>\n' for p in pages) + '</urlset>\n')
     open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
     if site.get('indexnow_key'):  # IndexNow (Bing, Yandex, ...): key file at the site root
